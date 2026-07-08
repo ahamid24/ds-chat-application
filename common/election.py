@@ -3,7 +3,7 @@ election.py
 ===========
 Bully-Algorithmus (Garcia-Molina 1982) - KEIN Ring, kein LCR.
 
-Idee (genau wie in der Vorlesung "12 elections", Folie 25-27):
+Idee:
   * Drei Nachrichtentypen:
       ELECTION     -> "election message"   (an Knoten mit HOEHERER UUID)
       ELECTION_OK  -> "answer message"     (ein hoeherer Knoten meldet sich)

@@ -10,7 +10,7 @@ Loesung: Length-Prefix-Framing.
   [ 4 Byte Laenge (big endian) ][ JSON-Bytes ]
 So weiss der Empfaenger immer genau, wie viele Bytes zu einer Nachricht
 gehoeren. TCP selbst sorgt fuer zuverlaessige, geordnete Uebertragung
-(Punkt 9 "Reliability": TCP sorgt fuer zuverlaessige Uebertragung).
+("Reliability": TCP sorgt fuer zuverlaessige Uebertragung).
 """
 
 import json
@@ -50,7 +50,10 @@ def _recv_exactly(sock, n):
     """Liest exakt n Bytes oder gibt None zurueck, wenn die Verbindung endet."""
     buf = bytearray()
     while len(buf) < n:
-        chunk = sock.recv(n - len(buf))
+        try:
+            chunk = sock.recv(n - len(buf))
+        except OSError:
+            return None        # Verbindung abgebrochen (reset/aborted)
         if not chunk:
             return None        # Gegenseite hat die Verbindung geschlossen
         buf.extend(chunk)

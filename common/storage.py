@@ -4,11 +4,11 @@ storage.py
 Haelt die Chat-Historie und die globale Sequence Number.
 
 Bezug zu den Anforderungen:
-  * Total Ordering (Punkt 7): NUR der Leader vergibt Sequence Numbers ueber
+  * Total Ordering: NUR der Leader vergibt Sequence Numbers ueber
     next_seq(). Jede Chat-Nachricht bekommt eine global eindeutige,
     aufsteigende Nummer.
-  * Replication (Punkt 8): Follower speichern die History lokal via add().
-  * Recovery (Punkt 8): Wird der Leader neu gewaehlt, macht er mit der
+  * Replication: Follower speichern die History lokal via add().
+  * Recovery: Wird der Leader neu gewaehlt, macht er mit der
     hoechsten bekannten Sequence Number weiter -> last_seq().
 
 Thread-safe, weil mehrere Threads (Empfang, Replikation, ...) zugreifen.

@@ -6,14 +6,14 @@ Ein Chat-Server im Cluster. Mehrere dieser Server bilden zusammen den
 Cluster: genau EINER ist Leader, die anderen sind Follower.
 
 Was dieser Server kann (Abbildung auf die Anforderungen):
-  * Dynamic Discovery ueber UDP-Broadcast (Punkt 3 + 4)
-  * Server-zu-Server und Client-zu-Server Kommunikation ueber TCP (Punkt 3)
-  * UUID-basierte Node-Identifikation (Punkt 2)
-  * Heartbeats + Failure Detection (Punkt 6)
-  * Bully Leader Election (Punkt 5)
-  * Total Ordering: nur der Leader vergibt Sequence Numbers (Punkt 7)
-  * Replikation der geordneten Nachrichten an alle Follower (Punkt 8)
-  * Reliability ueber TCP + Replication-ACKs (Punkt 9)
+  * Dynamic Discovery ueber UDP-Broadcast
+  * Server-zu-Server und Client-zu-Server Kommunikation ueber TCP
+  * UUID-basierte Node-Identifikation 
+  * Heartbeats + Failure Detection 
+  * Bully Leader Election
+  * Total Ordering: nur der Leader vergibt Sequence Numbers
+  * Replikation der geordneten Nachrichten an alle Follower
+  * Reliability ueber TCP + Replication-ACKs
 
 Start:
     python server.py --port 51001 --name S1

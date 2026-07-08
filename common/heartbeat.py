@@ -1,7 +1,7 @@
 """
 heartbeat.py
 ============
-Periodische Heartbeats + Failure Detection (Punkt 6).
+Periodische Heartbeats + Failure Detection.
 
 Prinzip:
   * Alle Nodes tauschen periodisch Heartbeats aus (HEARTBEAT / HEARTBEAT_ACK).

@@ -2,25 +2,16 @@
 """
 client.py
 =========
-Einfacher Terminal-Chat-Client (keine GUI, Punkt 10).
+Einfacher Terminal-Chat-Client.
 
 Was der Client macht:
-  * findet ueber UDP-Broadcast automatisch einen aktiven Server (Punkt 4)
+  * findet ueber UDP-Broadcast automatisch einen aktiven Server
   * verbindet sich per TCP und meldet sich mit JOIN_CLIENT an
   * sendet Chat-Nachrichten (CLIENT_CHAT_MESSAGE)
   * zeigt eingehende Nachrichten mit Sequence Number + Sender-UUID
-  * sendet Heartbeats an seinen Server (Punkt 6)
-  * sucht automatisch neu, wenn der Server/Leader weg ist (Punkt 4)
+  * sendet Heartbeats an seinen Server
+  * sucht automatisch neu, wenn der Server/Leader weg ist
 
-Befehle:
-  /help     Hilfe anzeigen
-  /quit     beenden
-  /leader   aktuellen Leader anzeigen
-  /members  Cluster-Mitglieder anzeigen
-  /history  bisherige Chat-Historie anzeigen
-
-Start:
-    python client.py --name Alice
 """
 
 import argparse
